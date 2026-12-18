@@ -96,11 +96,11 @@ Covers:
 Needs: scn
 
 ### Show Line-Ending Differences
-`req~line-ending-differences~1`
+`req~line-ending-differences~2`
 
 Status: draft
 
-When corresponding expected and actual lines use different line-ending variants, the diagnostics mark the actual line as different and display the respective line endings in the expected and actual descriptions.
+Descriptions display the respective line endings of corresponding expected and actual lines. When their displayed lines differ, the diagnostics mark the actual line as different. Literal control-picture characters may make distinct lines display identically.
 
 Covers:
 - feat~explain-differences~1
@@ -257,7 +257,7 @@ Status: draft
 **Then** both descriptions report three display lines; the expected first and second lines end with `␊` and `␍`, the actual first and second lines end with `␍␊` and `␊`, and both actual lines are marked `>>> `.
 
 Covers:
-- req~line-ending-differences~1
+- req~line-ending-differences~2
 
 Needs: dsn
 
@@ -353,6 +353,23 @@ Status: draft
 **Then** the characters appear as `␍`, `␊`, and `␉` respectively.
 
 Covers:
+- req~visible-controls~1
+
+Needs: dsn
+
+### Accept Ambiguous Control Pictures
+`scn~control-picture-ambiguity~1`
+
+Status: draft
+
+**Given** an expected line containing a tab and an actual line containing the literal character `␉` in its place
+
+**When** the comparison fails and describes both texts
+
+**Then** both lines display `␉` at that position, and the actual line is not marked as different when the displayed lines are otherwise identical.
+
+Covers:
+- req~line-prefixes~1
 - req~visible-controls~1
 
 Needs: dsn
