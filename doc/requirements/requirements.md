@@ -95,12 +95,24 @@ Covers:
 
 Needs: scn
 
-### Show Line-Ending Differences
-`req~line-ending-differences~2`
+### Display Line Endings
+`req~line-ending-differences~3`
 
 Status: draft
 
-Descriptions display the respective line endings of corresponding expected and actual lines. When their displayed lines differ, the diagnostics mark the actual line as different. Literal control-picture characters may make distinct lines display identically.
+Descriptions display the respective line endings of the expected and actual lines.
+
+Covers:
+- `feat~explain-differences~1`
+
+Needs: scn
+
+### Mark Displayed Line-Ending Differences
+`req~mark-line-ending-differences~1`
+
+Status: draft
+
+When corresponding displayed lines differ because of their line endings, the diagnostics mark the actual line as different.
 
 Covers:
 - `feat~explain-differences~1`
@@ -257,7 +269,8 @@ Status: draft
 **Then** both descriptions report three display lines; the expected first and second lines end with `␊` and `␍`, the actual first and second lines end with `␍␊` and `␊`, and both actual lines are marked `>>> `.
 
 Covers:
-- `req~line-ending-differences~2`
+- `req~line-ending-differences~3`
+- `req~mark-line-ending-differences~1`
 
 Needs: dsn
 
