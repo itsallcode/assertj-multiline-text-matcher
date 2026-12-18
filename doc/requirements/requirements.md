@@ -124,7 +124,7 @@ Needs: scn
 
 Status: draft
 
-The expected-text description reports the number of display lines and lists every expected display line in order.
+The diagnostic shows the expected text one line at a time, in the same order as the expected text, and reports its line count.
 
 Covers:
 - `feat~explain-differences~1`
@@ -136,7 +136,7 @@ Needs: scn
 
 Status: draft
 
-The mismatch description reports the number of actual display lines and lists every actual display line in order.
+The mismatch diagnostic shows the actual text one line at a time, in the same order as the actual text, and reports its line count.
 
 Covers:
 - `feat~explain-differences~1`
@@ -331,7 +331,7 @@ Status: draft
 
 **When** the comparison fails and the actual text is described
 
-**Then** the description reports three lines and lists each actual display line in order.
+**Then** the description reports three lines and shows `Line 1`, `Line 2`, and `Line 3` in that order.
 
 Covers:
 - `req~actual-description~2`
