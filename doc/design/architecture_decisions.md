@@ -18,6 +18,6 @@ Readable, concise diagnostics are more useful in ordinary test failures than ext
 Consequences: A literal control-picture character and the control character it depicts can have the same diagnostic representation. A comparison can fail while a differing line appears unchanged; the diagnostic can also conceal a difference in line endings when the display representations coincide. This ambiguity is an accepted risk. The full-text comparison still distinguishes the original characters.
 
 Covers:
-- scn~control-picture-ambiguity~1
+- `scn~control-picture-ambiguity~1`
 
 Needs: impl, utest

@@ -67,7 +67,7 @@ Status: draft
 The comparison succeeds exactly when the actual and expected strings are equal, including their line separators.
 
 Covers:
-- feat~compare-text~1
+- `feat~compare-text~1`
 
 Needs: scn
 
@@ -79,7 +79,7 @@ Status: draft
 A test author can supply expected lines in order; the expected text joins them with the current platform line separator and adds no separator after the last line.
 
 Covers:
-- feat~compare-text~1
+- `feat~compare-text~1`
 
 Needs: scn
 
@@ -91,7 +91,7 @@ Status: draft
 Descriptions count CRLF as one line ending and count standalone CR and standalone LF each as one line ending.
 
 Covers:
-- feat~explain-differences~1
+- `feat~explain-differences~1`
 
 Needs: scn
 
@@ -103,7 +103,7 @@ Status: draft
 Descriptions display the respective line endings of corresponding expected and actual lines. When their displayed lines differ, the diagnostics mark the actual line as different. Literal control-picture characters may make distinct lines display identically.
 
 Covers:
-- feat~explain-differences~1
+- `feat~explain-differences~1`
 
 Needs: scn
 
@@ -115,7 +115,7 @@ Status: draft
 The expected-text description reports the number of display lines and lists every expected display line in order.
 
 Covers:
-- feat~explain-differences~1
+- `feat~explain-differences~1`
 
 Needs: scn
 
@@ -127,7 +127,7 @@ Status: draft
 The mismatch description reports the number of actual display lines and lists every actual display line in order.
 
 Covers:
-- feat~explain-differences~1
+- `feat~explain-differences~1`
 
 Needs: scn
 
@@ -139,7 +139,7 @@ Status: draft
 The mismatch description prefixes an actual display line with four spaces when it equals the corresponding expected display line, `>>> ` when it differs, and `+>> ` when no corresponding expected display line exists.
 
 Covers:
-- feat~explain-differences~1
+- `feat~explain-differences~1`
 
 Needs: scn
 
@@ -151,7 +151,7 @@ Status: draft
 Both descriptions display carriage return as `␍`, line feed as `␊`, and tab as `␉` in each display line.
 
 Covers:
-- feat~explain-differences~1
+- `feat~explain-differences~1`
 
 Needs: scn
 
@@ -163,7 +163,7 @@ Status: draft
 Each description begins with `(N lines)` and a platform line separator, where N is the display-line count; each listed display line ends with a platform line separator.
 
 Covers:
-- feat~explain-differences~1
+- `feat~explain-differences~1`
 
 Needs: scn
 
@@ -175,7 +175,7 @@ Status: draft
 The library runs on Java 11.
 
 Covers:
-- feat~compare-text~1
+- `feat~compare-text~1`
 
 Needs: scn
 
@@ -193,7 +193,7 @@ Status: draft
 **Then** the comparison succeeds.
 
 Covers:
-- req~exact-comparison~1
+- `req~exact-comparison~1`
 
 Needs: dsn
 
@@ -209,7 +209,7 @@ Status: draft
 **Then** the comparison fails.
 
 Covers:
-- req~exact-comparison~1
+- `req~exact-comparison~1`
 
 Needs: dsn
 
@@ -225,7 +225,7 @@ Status: draft
 **Then** the comparison fails even though their visible words are the same.
 
 Covers:
-- req~exact-comparison~1
+- `req~exact-comparison~1`
 
 Needs: dsn
 
@@ -241,7 +241,7 @@ Status: draft
 **Then** each description reports two display lines, and the first line ends with `␍␊`.
 
 Covers:
-- req~count-line-endings~1
+- `req~count-line-endings~1`
 
 Needs: dsn
 
@@ -257,7 +257,7 @@ Status: draft
 **Then** both descriptions report three display lines; the expected first and second lines end with `␊` and `␍`, the actual first and second lines end with `␍␊` and `␊`, and both actual lines are marked `>>> `.
 
 Covers:
-- req~line-ending-differences~2
+- `req~line-ending-differences~2`
 
 Needs: dsn
 
@@ -273,7 +273,7 @@ Status: draft
 **Then** the expected text is `foo`, followed by the platform line separator, followed by `bar`.
 
 Covers:
-- req~expected-lines~1
+- `req~expected-lines~1`
 
 Needs: dsn
 
@@ -289,7 +289,7 @@ Status: draft
 **Then** the description reports two lines and lists `    Line 1␊` and `    Line 2`, in order.
 
 Covers:
-- req~expected-description~2
+- `req~expected-description~2`
 
 Needs: dsn
 
@@ -305,7 +305,7 @@ Status: draft
 **Then** the description reports one line and lists `>>> different`.
 
 Covers:
-- req~actual-description~2
+- `req~actual-description~2`
 
 Needs: dsn
 
@@ -321,7 +321,7 @@ Status: draft
 **Then** the description reports three lines and lists each actual display line in order.
 
 Covers:
-- req~actual-description~2
+- `req~actual-description~2`
 
 Needs: dsn
 
@@ -337,7 +337,7 @@ Status: draft
 **Then** the lines are prefixed with four spaces, `>>> `, and `+>> ` respectively; the second line differs because its line ending differs.
 
 Covers:
-- req~line-prefixes~1
+- `req~line-prefixes~1`
 
 Needs: dsn
 
@@ -353,7 +353,7 @@ Status: draft
 **Then** the characters appear as `␍`, `␊`, and `␉` respectively.
 
 Covers:
-- req~visible-controls~1
+- `req~visible-controls~1`
 
 Needs: dsn
 
@@ -369,8 +369,8 @@ Status: draft
 **Then** both lines display `␉` at that position, and the actual line is not marked as different when the displayed lines are otherwise identical.
 
 Covers:
-- req~line-prefixes~1
-- req~visible-controls~1
+- `req~line-prefixes~1`
+- `req~visible-controls~1`
 
 Needs: dsn
 
@@ -386,7 +386,7 @@ Status: draft
 **Then** the description begins with `(2 lines)` and the platform line separator and terminates each listed line with that separator.
 
 Covers:
-- req~diagnostic-format~1
+- `req~diagnostic-format~1`
 
 Needs: dsn
 
@@ -402,7 +402,7 @@ Status: draft
 **Then** the description reports one display line.
 
 Covers:
-- req~actual-description~2
+- `req~actual-description~2`
 
 Needs: dsn
 
@@ -418,6 +418,6 @@ Status: draft
 **Then** the library can execute the comparison.
 
 Covers:
-- req~runtime-java~1
+- `req~runtime-java~1`
 
 Needs: dsn
