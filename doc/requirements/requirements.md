@@ -143,12 +143,36 @@ Covers:
 
 Needs: scn
 
-### Mark Actual Lines
-`req~line-prefixes~1`
+### Indent Matching Lines
+`req~indent-matching-lines~1`
 
 Status: draft
 
-The mismatch description prefixes an actual display line with four spaces when it equals the corresponding expected display line, `>>> ` when it differs, and `+>> ` when no corresponding expected display line exists.
+The mismatch diagnostic prefixes an actual display line with four spaces when it equals the corresponding expected display line.
+
+Covers:
+- `feat~explain-differences~1`
+
+Needs: scn
+
+### Mark Different Lines
+`req~mark-different-lines~1`
+
+Status: draft
+
+The mismatch diagnostic prefixes an actual display line with `>>> ` when it differs from the corresponding expected display line.
+
+Covers:
+- `feat~explain-differences~1`
+
+Needs: scn
+
+### Mark Additional Lines
+`req~mark-additional-lines~1`
+
+Status: draft
+
+The mismatch diagnostic prefixes an actual display line with `+>> ` when no corresponding expected display line exists.
 
 Covers:
 - `feat~explain-differences~1`
@@ -350,7 +374,9 @@ Status: draft
 **Then** the lines are prefixed with four spaces, `>>> `, and `+>> ` respectively; the second line differs because its line ending differs.
 
 Covers:
-- `req~line-prefixes~1`
+- `req~indent-matching-lines~1`
+- `req~mark-different-lines~1`
+- `req~mark-additional-lines~1`
 
 Needs: dsn
 
@@ -382,7 +408,7 @@ Status: draft
 **Then** both lines display `␉` at that position, and the actual line is not marked as different when the displayed lines are otherwise identical.
 
 Covers:
-- `req~line-prefixes~1`
+- `req~indent-matching-lines~1`
 - `req~visible-controls~1`
 
 Needs: dsn
