@@ -88,7 +88,7 @@ Needs: scn
 
 Status: draft
 
-Descriptions count CRLF as one line ending and count standalone CR and standalone LF each as one line ending.
+The reported line count treats CRLF as one line ending and standalone CR and standalone LF each as one line ending.
 
 Covers:
 - `feat~explain-differences~1`
