@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The multiline text matcher helps a test author compare text and understand differences when an assertion fails. This draft captures the behavior of the existing Hamcrest library as a baseline for a future AssertJ migration; it does not prescribe an AssertJ API.
+The multiline text matcher helps a test author compare text and understand differences when an assertion fails. This draft uses the existing Hamcrest library as a baseline for a future AssertJ migration, with the agreed correction that CRLF counts as one line ending. It does not prescribe an AssertJ API.
 
 ## Goals
 
@@ -11,7 +11,7 @@ The multiline text matcher helps a test author compare text and understand diffe
 
 ## Evidence Base
 
-The primary intent comes from [README.md](../../README.md), especially its usage and feature descriptions, and the public JavaDoc in `MultilineTextMatcher.java`. The scenarios are refined using `ITestMultilineTextMatcher.java`, `TestMultilineTextMatcher.java`, the implementation, and `doc/changes/changes_2.0.0.md`. The source snapshot is commit `846e49f5d8e30f8e001456ea505fd55c1e854cea` of `itsallcode/hamcrest-multiline-text-matcher`.
+The primary intent comes from [README.md](../../README.md), especially its usage and feature descriptions, and the public JavaDoc in `MultilineTextMatcher.java`. The scenarios are refined using `ITestMultilineTextMatcher.java`, `TestMultilineTextMatcher.java`, the implementation, and `doc/changes/changes_2.0.0.md`. The CRLF line-count behavior incorporates the migration decision to treat CRLF as one line ending while displaying differing line-ending variants. The source snapshot is commit `846e49f5d8e30f8e001456ea505fd55c1e854cea` of `itsallcode/hamcrest-multiline-text-matcher`.
 
 ## Notation
 
@@ -29,7 +29,7 @@ The text checked against the expected text.
 
 ###### Display Line
 
-A diagnostic segment produced by splitting text after each CR or LF and replacing CR, LF, and TAB with visible symbols. A CRLF sequence therefore ends two consecutive display lines. A terminating separator does not add a trailing empty segment; an empty input produces one empty segment.
+A diagnostic segment ending at a CRLF, standalone CR, or standalone LF line ending, or at the end of the input. CRLF is one line ending. CR, LF, and TAB appear as visible symbols in the segment. A terminating separator does not add a trailing empty segment; an empty input produces one empty segment.
 
 ## User Roles
 
@@ -83,8 +83,32 @@ Covers:
 
 Needs: scn
 
+### Count Line Endings
+`req~count-line-endings~1`
+
+Status: draft
+
+Descriptions count CRLF as one line ending and count standalone CR and standalone LF each as one line ending.
+
+Covers:
+- feat~explain-differences~1
+
+Needs: scn
+
+### Show Line-Ending Differences
+`req~line-ending-differences~1`
+
+Status: draft
+
+When corresponding expected and actual lines use different line-ending variants, the diagnostics mark the actual line as different and display the respective line endings in the expected and actual descriptions.
+
+Covers:
+- feat~explain-differences~1
+
+Needs: scn
+
 ### Describe Expected Text
-`req~expected-description~1`
+`req~expected-description~2`
 
 Status: draft
 
@@ -96,7 +120,7 @@ Covers:
 Needs: scn
 
 ### Describe Actual Text
-`req~actual-description~1`
+`req~actual-description~2`
 
 Status: draft
 
@@ -205,6 +229,38 @@ Covers:
 
 Needs: dsn
 
+### Count CRLF as One Line Ending
+`scn~count-crlf~1`
+
+Status: draft
+
+**Given** expected text `a\r\nb` and actual text `a\r\nc`
+
+**When** the failed comparison describes both texts
+
+**Then** each description reports two display lines, and the first line ends with `␍␊`.
+
+Covers:
+- req~count-line-endings~1
+
+Needs: dsn
+
+### Show Different Line-Ending Variants
+`scn~show-line-ending-differences~1`
+
+Status: draft
+
+**Given** expected text `a\nb\rc` and actual text `a\r\nb\nc`
+
+**When** the comparison fails and describes both texts
+
+**Then** both descriptions report three display lines; the expected first and second lines end with `␊` and `␍`, the actual first and second lines end with `␍␊` and `␊`, and both actual lines are marked `>>> `.
+
+Covers:
+- req~line-ending-differences~1
+
+Needs: dsn
+
 ### Join Expected Lines
 `scn~join-expected-lines~1`
 
@@ -233,7 +289,7 @@ Status: draft
 **Then** the description reports two lines and lists `    Line 1␊` and `    Line 2`, in order.
 
 Covers:
-- req~expected-description~1
+- req~expected-description~2
 
 Needs: dsn
 
@@ -249,7 +305,7 @@ Status: draft
 **Then** the description reports one line and lists `>>> different`.
 
 Covers:
-- req~actual-description~1
+- req~actual-description~2
 
 Needs: dsn
 
@@ -265,7 +321,7 @@ Status: draft
 **Then** the description reports three lines and lists each actual display line in order.
 
 Covers:
-- req~actual-description~1
+- req~actual-description~2
 
 Needs: dsn
 
@@ -329,7 +385,7 @@ Status: draft
 **Then** the description reports one display line.
 
 Covers:
-- req~actual-description~1
+- req~actual-description~2
 
 Needs: dsn
 
