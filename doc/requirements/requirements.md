@@ -191,12 +191,24 @@ Covers:
 
 Needs: scn
 
-### Format Diagnostic Lines
-`req~diagnostic-format~1`
+### Format the Diagnostic Header
+`req~diagnostic-header-format~1`
 
 Status: draft
 
-Each description begins with `(N lines)` and a platform line separator, where N is the display-line count; each listed display line ends with a platform line separator.
+Each diagnostic begins with `(N lines)` followed by the platform line separator, where N is the number of display lines.
+
+Covers:
+- `feat~explain-differences~1`
+
+Needs: scn
+
+### Terminate Diagnostic Lines
+`req~diagnostic-line-termination~1`
+
+Status: draft
+
+Each display line in the diagnostic ends with the platform line separator.
 
 Covers:
 - `feat~explain-differences~1`
@@ -425,7 +437,8 @@ Status: draft
 **Then** the description begins with `(2 lines)` and the platform line separator and terminates each listed line with that separator.
 
 Covers:
-- `req~diagnostic-format~1`
+- `req~diagnostic-header-format~1`
+- `req~diagnostic-line-termination~1`
 
 Needs: dsn
 
