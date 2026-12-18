@@ -215,12 +215,12 @@ Covers:
 
 Needs: scn
 
-### Run on Java 11
-`req~runtime-java~1`
+### Run on Java 17
+`req~runtime-java~2`
 
 Status: draft
 
-The library runs on Java 11.
+The library requires Java 17 or later to run.
 
 Covers:
 - `feat~compare-text~1`
@@ -458,18 +458,18 @@ Covers:
 
 Needs: dsn
 
-### Use Java 11
-`scn~java-11~1`
+### Use Java 17
+`scn~java-17~1`
 
 Status: draft
 
-**Given** a Java 11 runtime with the library and its runtime dependencies
+**Given** a Java 17 runtime with the library and its runtime dependencies
 
 **When** a test author runs a comparison
 
 **Then** the library can execute the comparison.
 
 Covers:
-- `req~runtime-java~1`
+- `req~runtime-java~2`
 
 Needs: dsn
