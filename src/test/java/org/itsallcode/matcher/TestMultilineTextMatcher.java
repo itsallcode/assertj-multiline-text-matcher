@@ -1,35 +1,7 @@
 package org.itsallcode.matcher;
 
-/*-
- * #%L
- * Hamcrest multi-line text matcher
- * %%
- * Copyright (C) 2016 - 2018 itsallcode.org
- * %%
- * Permission is hereby granted, free of charge, to any person obtaining a copy
- * of this software and associated documentation files (the "Software"), to deal
- * in the Software without restriction, including without limitation the rights
- * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
- * copies of the Software, and to permit persons to whom the Software is
- * furnished to do so, subject to the following conditions:
- * 
- * The above copyright notice and this permission notice shall be included in
- * all copies or substantial portions of the Software.
- * 
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
- * THE SOFTWARE.
- * #L%
- */
-
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.equalTo;
-import org.hamcrest.Description;
-import org.hamcrest.StringDescription;
 import org.junit.jupiter.api.Test;
 
 class TestMultilineTextMatcher
@@ -52,7 +24,7 @@ class TestMultilineTextMatcher
     @Test
     void testDescribeMismatchSafelyLine1Different()
     {
-        final Description description = new StringDescription();
+        final StringBuilder description = new StringBuilder();
         final MultilineTextMatcher matcher = new MultilineTextMatcher(STANDARD_TWO_LINE_TEXT);
         matcher.describeMismatchSafely("different", description);
         assertThat(description.toString(), equalTo("(1 lines)" + LINE_SEPARATOR + ">>> different" + LINE_SEPARATOR));
@@ -61,7 +33,7 @@ class TestMultilineTextMatcher
     @Test
     void testDescribeMismatchSafelyDifferentLineCount()
     {
-        final Description description = new StringDescription();
+        final StringBuilder description = new StringBuilder();
         final MultilineTextMatcher matcher = new MultilineTextMatcher(STANDARD_TWO_LINE_TEXT);
         matcher.describeMismatchSafely(STANDARD_TWO_LINE_TEXT + "\nLine 3", description);
         assertThat(description.toString(), equalTo("(3 lines)" + LINE_SEPARATOR + "    Line 1␊" + LINE_SEPARATOR
@@ -71,10 +43,52 @@ class TestMultilineTextMatcher
     @Test
     void testDescribeTo()
     {
-        final Description description = new StringDescription();
+        final StringBuilder description = new StringBuilder();
         final MultilineTextMatcher matcher = new MultilineTextMatcher(STANDARD_TWO_LINE_TEXT);
         matcher.describeTo(description);
         assertThat(description.toString(),
                 equalTo("(2 lines)" + LINE_SEPARATOR + "    Line 1␊" + LINE_SEPARATOR + "    Line 2" + LINE_SEPARATOR));
     }
+
+    @Test
+    void testCrLfIsOneLineEnding()
+    {
+        final StringBuilder description = new StringBuilder();
+        final MultilineTextMatcher matcher = new MultilineTextMatcher("a\r\nb");
+        matcher.describeMismatchSafely("a\r\nc", description);
+        assertThat(description.toString(), equalTo("(2 lines)" + LINE_SEPARATOR + "    a␍␊" + LINE_SEPARATOR
+                + ">>> c" + LINE_SEPARATOR));
+    }
+
+    @Test
+    void testMixedLineEndingsAreVisible()
+    {
+        final StringBuilder description = new StringBuilder();
+        final MultilineTextMatcher matcher = new MultilineTextMatcher("a\nb\rc");
+        matcher.describeMismatchSafely("a\r\nb\nc", description);
+        assertThat(description.toString(), equalTo("(3 lines)" + LINE_SEPARATOR + ">>> a␍␊" + LINE_SEPARATOR
+                + ">>> b␊" + LINE_SEPARATOR + "    c" + LINE_SEPARATOR));
+    }
+
+    @Test
+    void testEmptyAndTerminatedTextLineCounts()
+    {
+        final StringBuilder empty = new StringBuilder();
+        final StringBuilder terminated = new StringBuilder();
+        new MultilineTextMatcher("").describeTo(empty);
+        new MultilineTextMatcher("a\r\n").describeTo(terminated);
+        assertThat(empty.toString(), equalTo("(1 lines)" + LINE_SEPARATOR + "    " + LINE_SEPARATOR));
+        assertThat(terminated.toString(), equalTo("(1 lines)" + LINE_SEPARATOR + "    a␍␊" + LINE_SEPARATOR));
+    }
+
+    @Test
+    void testLiteralControlPictureHasSameLineMarker()
+    {
+        final StringBuilder description = new StringBuilder();
+        final MultilineTextMatcher matcher = new MultilineTextMatcher("a\tb");
+        matcher.describeMismatchSafely("a␉b", description);
+        assertThat(matcher.matchesSafely("a␉b"), equalTo(false));
+        assertThat(description.toString(), equalTo("(1 lines)" + LINE_SEPARATOR + "    a␉b" + LINE_SEPARATOR));
+    }
+
 }

@@ -1,34 +1,23 @@
-# hamcrest-mutliline-text-matcher
+# AssertJ Multiline Text Matcher
 
-This project provides a [Hamcrest](http://hamcrest.org/) matcher that gives you better diagnostics for multi-line text in case of mismatches.
+This library provides an AssertJ condition that compares multiline text exactly and reports readable line-by-line differences.
+It requires Java 17 or later.
 
-[![Build](https://github.com/itsallcode/hamcrest-mutliline-text-matcher/actions/workflows/build.yml/badge.svg)](https://github.com/itsallcode/hamcrest-mutliline-text-matcher/actions/workflows/build.yml)
-[![Maven Central](https://img.shields.io/maven-central/v/org.itsallcode/hamcrest-mutliline-text-matcher.svg?label=Maven%20Central)](https://search.maven.org/search?q=g:org.itsallcode%20a:hamcrest-mutliline-text-matcher)
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=org.itsallcode%3Ahamcrest-mutliline-text-matcher&metric=alert_status)](https://sonarcloud.io/dashboard?id=org.itsallcode%3Ahamcrest-mutliline-text-matcher)
-[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=org.itsallcode%3Ahamcrest-mutliline-text-matcher&metric=coverage)](https://sonarcloud.io/dashboard?id=org.itsallcode%3Ahamcrest-mutliline-text-matcher)
-
-## In a Nutshell
+## Usage
 
 ```java
-import static org.itsallcode.matcher.MultilineTextMatcher.matchesAllLines;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.itsallcode.matcher.MultilineTextMatcher.equalToLines;
 
-public class TestSomeText {
-	@Test
-	public void testMatchesAllLines() {
-		assertThat("foo\nbar", MultilineTextMatcher.matchesAllLines("foo", "bar"));
-	}
-}
+assertThat("foo" + System.lineSeparator() + "bar").is(equalToLines("foo", "bar"));
 ```
 
-## Features
+`equalToLines` joins expected lines with the platform line separator.
+To provide the expected text with explicit line endings, use `new MultilineTextMatcher(expectedText)`.
+Comparison includes line endings; failure diagnostics show line counts, mark different and extra lines, and render CR, LF, and tab as visible symbols. CRLF counts as one line ending.
 
-This matcher provides the following features:
-
-* Reports mismatches in the number of lines
-* Marks where in the text a mismatch is found
-* Makes invisible characters visible (CR, LF, TAB)
-
-For details see the [JavaDoc](https://blog.itsallcode.org/hamcrest-multiline-text-matcher).
+The matcher is an AssertJ `Condition<String>`.
+Its description reflects the most recent comparison, so create a separate condition for each concurrent assertion.
 
 ## Information for Developers
 
@@ -38,7 +27,7 @@ For details see the [JavaDoc](https://blog.itsallcode.org/hamcrest-multiline-tex
 
 ## Runtime Dependencies
 
-The Hamcrest Multiline Text Matcher requires Java 11 to run.
+The AssertJ Multiline Text Matcher requires Java 17 or later and AssertJ Core.
 
 ## Test Dependencies
 
@@ -47,7 +36,7 @@ The Hamcrest Multiline Text Matcher requires Java 11 to run.
 | Dependency                                                                          | Purpose                                                | License                          |
 |-------------------------------------------------------------------------------------|--------------------------------------------------------|----------------------------------|
 | [Apache Maven](https://maven.apache.org/)                                           | Build tool                                             | Apache License 2.0               |
-| [Java Hamcrest](http://hamcrest.org/JavaHamcrest/)                                  | Checking for conditions in code via matchers           | BSD License                      |
+| [Java Hamcrest](http://hamcrest.org/JavaHamcrest/)                                  | Existing unit test assertions                          | BSD License                      |
 | [JUnit](https://junit.org/junit5)                                                   | Unit testing framework                                 | Eclipse Public License 1.0       |
 
 ### Maven Plug-ins

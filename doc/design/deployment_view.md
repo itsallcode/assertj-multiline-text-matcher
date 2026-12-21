@@ -1,5 +1,3 @@
 # Deployment View
 
-The current project builds a Java library JAR with Maven, consumed in the test process alongside its framework dependencies. The source and Javadoc plugins and the publishing profile describe the existing release setup. There is no separate runtime service or deployment node in the matcher implementation.
-
-The migration targets a Java 17-or-later runtime and an AssertJ consumer. Publication coordinates and release configuration in the copied `pom.xml` still identify the Hamcrest project and must be adapted during implementation; this draft does not prescribe new coordinates.
+The Maven build produces a Java library JAR consumed in the test process alongside AssertJ Core. The library targets Java 17 or later. Hamcrest is scoped to tests and is not a runtime dependency. The source and Javadoc plugins and publishing profile define the existing packaging and release setup. There is no separate runtime service.

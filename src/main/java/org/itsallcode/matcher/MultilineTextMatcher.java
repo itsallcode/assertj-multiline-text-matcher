@@ -2,43 +2,18 @@ package org.itsallcode.matcher;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
-/*-
- * #%L
- * %%
- * Copyright (C) 2016 - 2017 itsallcode.org
- * %%
- * Permission is hereby granted, free of charge, to any person obtaining a copy
- * of this software and associated documentation files (the "Software"), to deal
- * in the Software without restriction, including without limitation the rights
- * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
- * copies of the Software, and to permit persons to whom the Software is
- * furnished to do so, subject to the following conditions:
- * 
- * The above copyright notice and this permission notice shall be included in
- * all copies or substantial portions of the Software.
- * 
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
- * THE SOFTWARE.
- * #L%
- */
 
-import org.hamcrest.Description;
-import org.hamcrest.TypeSafeMatcher;
+import org.assertj.core.api.Condition;
+import org.assertj.core.description.TextDescription;
 
 /**
- * This class implements a matcher for multi-line text that helps finding the
- * differences more quickly.
+ * This class implements a matcher for multi-line text that helps to find the differences more quickly.
  */
-public class MultilineTextMatcher extends TypeSafeMatcher<String>
+public class MultilineTextMatcher extends Condition<String>
 {
     private static final String LINE_SEPARATOR = System.lineSeparator();
-    private static final String LINE_ENDING = "\\r\\n|\\r|\\n";
     private final String originalText;
 
     /**
@@ -48,24 +23,41 @@ public class MultilineTextMatcher extends TypeSafeMatcher<String>
      */
     public MultilineTextMatcher(final String originalText)
     {
-        this.originalText = originalText;
+        this.originalText = Objects.requireNonNull(originalText, "originalText");
     }
 
     /**
      * Match the text against the original text.
-     * 
+     * <p>
      * A full match (including line separators) is required.
-     * 
+     * </p>
      * @param text the text to be matched against the original text.
+     * @return whether the text exactly matches the expected text
      */
     @Override
-    public boolean matchesSafely(final String text)
+    public boolean matches(final String text)
     {
-        return text.equals(this.originalText);
+        final StringBuilder expected = new StringBuilder();
+        describeTo(expected);
+        final StringBuilder actual = new StringBuilder();
+        if (text == null)
+        {
+            actual.append("null");
+        } else
+        {
+            describeMismatchSafely(text, actual);
+        }
+        describedAs(new TextDescription("%s", "multiline text matching:" + LINE_SEPARATOR + expected
+                + "actual:" + LINE_SEPARATOR + actual));
+        return matchesSafely(text);
     }
 
-    @Override
-    protected void describeMismatchSafely(final String text, final Description mismatchDescription)
+    boolean matchesSafely(final String text)
+    {
+        return this.originalText.equals(text);
+    }
+
+    void describeMismatchSafely(final String text, final StringBuilder mismatchDescription)
     {
         final List<String> originalLines = splitPreservingNewLines(this.originalText);
         final List<String> lines = splitPreservingNewLines(text);
@@ -73,23 +65,23 @@ public class MultilineTextMatcher extends TypeSafeMatcher<String>
         final int originalLineCount = originalLines.size();
         final int lineCount = lines.size();
 
-        mismatchDescription.appendText(describeLineCount(lineCount));
+        mismatchDescription.append(describeLineCount(lineCount));
 
         for (int i = 0; i < lineCount; ++i)
         {
             final String line = lines.get(i);
             if (i > originalLineCount - 1)
             {
-                mismatchDescription.appendText("+>> ");
+                mismatchDescription.append("+>> ");
             } else if (line.equals(originalLines.get(i)))
             {
-                mismatchDescription.appendText("    ");
+                mismatchDescription.append("    ");
             } else
             {
-                mismatchDescription.appendText(">>> ");
+                mismatchDescription.append(">>> ");
             }
-            mismatchDescription.appendText(line);
-            mismatchDescription.appendText(LINE_SEPARATOR);
+            mismatchDescription.append(line);
+            mismatchDescription.append(LINE_SEPARATOR);
         }
     }
 
@@ -98,18 +90,17 @@ public class MultilineTextMatcher extends TypeSafeMatcher<String>
         return "(" + lineCount + " lines)" + LINE_SEPARATOR;
     }
 
-    @Override
-    public void describeTo(final Description description)
+    void describeTo(final StringBuilder description)
     {
         final List<String> originalLines = splitPreservingNewLines(this.originalText);
         final int originalLineCount = originalLines.size();
 
-        description.appendText(describeLineCount(originalLineCount));
+        description.append(describeLineCount(originalLineCount));
         for (final String line : originalLines)
         {
-            description.appendText("    ");
-            description.appendText(line);
-            description.appendText(LINE_SEPARATOR);
+            description.append("    ");
+            description.append(line);
+            description.append(LINE_SEPARATOR);
         }
     }
 
@@ -120,20 +111,37 @@ public class MultilineTextMatcher extends TypeSafeMatcher<String>
      * @return the matcher
      */
     @SuppressWarnings("java:S923") // Varargs are required here
-    public static MultilineTextMatcher matchesAllLines(final String... lines)
+    public static MultilineTextMatcher equalToLines(final String... lines)
     {
         return new MultilineTextMatcher(String.join(LINE_SEPARATOR, lines));
     }
 
     private static List<String> splitPreservingNewLines(final String text)
     {
-        final String lineSplittingRegEx = "(?<=" + LINE_ENDING + ")";
         final List<String> lines = new ArrayList<>();
-        for (String line : text.split(lineSplittingRegEx))
+        int start = 0;
+        for (int i = 0; i < text.length(); i++)
         {
-            line = line.replace('\n', '\u240A').replace('\r', '\u240D').replace('\t', '\u2409');
-            lines.add(line);
+            final char character = text.charAt(i);
+            if (character == '\r' || character == '\n')
+            {
+                if (character == '\r' && i + 1 < text.length() && text.charAt(i + 1) == '\n')
+                {
+                    i++;
+                }
+                lines.add(renderControlCharacters(text.substring(start, i + 1)));
+                start = i + 1;
+            }
+        }
+        if (start < text.length() || text.isEmpty())
+        {
+            lines.add(renderControlCharacters(text.substring(start)));
         }
         return lines;
+    }
+
+    private static String renderControlCharacters(final String line)
+    {
+        return line.replace('\n', '\u240A').replace('\r', '\u240D').replace('\t', '\u2409');
     }
 }

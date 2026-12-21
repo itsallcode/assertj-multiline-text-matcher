@@ -6,7 +6,8 @@ Exact string equality determines success; display conversion does not change the
 
 ## Error Handling and State
 
-The host assertion framework reports failures using the produced descriptions. The current matcher stores the expected text in an instance and derives diagnostic data from the supplied strings. Public null-input behavior is inherited or incidental in the current Hamcrest integration and is not specified here.
+The host assertion framework reports failures using the produced descriptions. The current matcher stores the expected text in an instance and derives diagnostic data from the supplied strings.
+A null expected string is rejected by the constructor; a null actual value does not match. The condition description is updated on each match, so callers use separate instances for concurrent assertions.
 
 ## Security and Observability
 

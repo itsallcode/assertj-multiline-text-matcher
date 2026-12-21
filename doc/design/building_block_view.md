@@ -5,20 +5,20 @@
 | Building block | Responsibility | Evidence |
 | --- | --- | --- |
 | `MultilineTextMatcher` | Stores the expected string, creates matchers from lines, performs exact comparison, and describes expected and actual text. | `src/main/java/org/itsallcode/matcher/MultilineTextMatcher.java` |
-| Hamcrest `TypeSafeMatcher` and `Description` | Invoke matching and collect expected and mismatch descriptions. | Matcher superclass, overrides, and imports in the same source file. |
-| Unit and integration tests | Exercise direct descriptions and matching through Hamcrest assertions. | `TestMultilineTextMatcher.java` and `ITestMultilineTextMatcher.java` |
+| AssertJ `Condition<String>` | Invokes the matcher and reports its description when an assertion fails. | Matcher superclass and `matches` override. |
+| Unit and integration tests | Exercise direct descriptions with Hamcrest assertions and integration through AssertJ. | `TestMultilineTextMatcher.java` and `ITestMultilineTextMatcher.java` |
 | Maven build | Declares dependencies, Java target, test plugins, packaging, and release configuration. | `pom.xml` |
 
-## Migration Boundary
+## Assertion Integration
 
-The AssertJ-facing assertion integration receives expected and actual strings and delegates or provides comparison and diagnostics. Display-line segmentation and formatting are responsibilities of the library, not separate deployed services. This is a responsibility view; it does not prescribe classes, method names, or an AssertJ extension mechanism.
+`MultilineTextMatcher` extends AssertJ `Condition<String>`. Callers use `assertThat(actual).is(equalToLines(...))` or construct the condition with a complete expected string. The condition formats expected and actual diagnostics in its AssertJ description for a failed assertion. The `equalToLines` factory joins expected lines using the platform line separator.
 
 ### Connect Assertions to Multiline Comparison
 `dsn~assertj-comparison-integration~1`
 
 Status: draft
 
-An AssertJ-facing integration obtains the expected and actual text, invokes exact comparison, and supplies the expected and actual diagnostic descriptions when the assertion fails.
+The AssertJ condition stores the expected text, receives actual text through `matches`, performs an exact comparison, and places expected and actual diagnostics in its condition description.
 
 Covers:
 - `constr~assertj-integration~1`

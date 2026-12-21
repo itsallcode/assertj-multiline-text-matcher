@@ -1,34 +1,8 @@
 package org.itsallcode.matcher;
 
-/*-
- * #%L
- * Hamcrest multi-line text matcher
- * %%
- * Copyright (C) 2016 - 2018 itsallcode.org
- * %%
- * Permission is hereby granted, free of charge, to any person obtaining a copy
- * of this software and associated documentation files (the "Software"), to deal
- * in the Software without restriction, including without limitation the rights
- * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
- * copies of the Software, and to permit persons to whom the Software is
- * furnished to do so, subject to the following conditions:
- * 
- * The above copyright notice and this permission notice shall be included in
- * all copies or substantial portions of the Software.
- * 
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
- * THE SOFTWARE.
- * #L%
- */
-
 import org.junit.jupiter.api.Test;
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.not;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ITestMultilineTextMatcher
 {
@@ -37,18 +11,53 @@ class ITestMultilineTextMatcher
     @Test
     void testMatchesAllLines()
     {
-        assertThat("foo" + LINE_SEPARATOR + "bar", MultilineTextMatcher.matchesAllLines("foo", "bar"));
+        assertThat("foo" + LINE_SEPARATOR + "bar").is(MultilineTextMatcher.equalToLines("foo", "bar"));
     }
 
     @Test
     void testDoesNotMatchAllLines()
     {
-        assertThat("bar" + LINE_SEPARATOR + "foo", not(MultilineTextMatcher.matchesAllLines("foo", "bar")));
+        assertThat("bar" + LINE_SEPARATOR + "foo").isNot(MultilineTextMatcher.equalToLines("foo", "bar"));
     }
 
     @Test
     void testDoesNotMatchDifferentLineCount()
     {
-        assertThat("foo", not(MultilineTextMatcher.matchesAllLines("foo", "bar")));
+        assertThat("foo").isNot(MultilineTextMatcher.equalToLines("foo", "bar"));
     }
+
+    @Test
+    void failureShowsExpectedAndActualDiagnostics()
+    {
+        assertThatThrownBy(() -> assertThat("first\r\nchanged").is(new MultilineTextMatcher("first\nexpected")))
+                .isInstanceOf(AssertionError.class)
+                .hasMessageContaining("(2 lines)")
+                .hasMessageContaining("    first␊")
+                .hasMessageContaining(">>> first␍␊")
+                .hasMessageContaining(">>> changed");
+    }
+
+    @Test
+    void failureWithNullActualIsReported()
+    {
+        assertThatThrownBy(() -> assertThat((String) null).is(MultilineTextMatcher.equalToLines("expected")))
+                .isInstanceOf(AssertionError.class);
+    }
+
+
+    @Test
+    void differentLineEndingsDoNotMatch()
+    {
+        assertThat("a\r\nb").isNot(new MultilineTextMatcher("a\nb"));
+    }
+
+    @Test
+    void failurePreservesPercentCharacters()
+    {
+        assertThatThrownBy(() -> assertThat("actual %s").is(new MultilineTextMatcher("expected %s")))
+                .isInstanceOf(AssertionError.class)
+                .hasMessageContaining("expected %s")
+                .hasMessageContaining("actual %s");
+    }
+
 }
