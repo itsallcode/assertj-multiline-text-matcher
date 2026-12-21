@@ -11,7 +11,7 @@ The multiline text matcher helps a test author compare text and understand diffe
 
 ## Evidence Base
 
-The primary intent comes from [README.md](../../README.md), especially its usage and feature descriptions, and the public JavaDoc in `MultilineTextMatcher.java`. The scenarios are refined using `ITestMultilineTextMatcher.java`, `TestMultilineTextMatcher.java`, the implementation, and `doc/changes/changes_2.0.0.md`. The CRLF line-count behavior incorporates the migration decision to treat CRLF as one line ending while displaying differing line-ending variants. The source snapshot is commit `846e49f5d8e30f8e001456ea505fd55c1e854cea` of `itsallcode/hamcrest-multiline-text-matcher`.
+The primary intent comes from [README.md](../../README.md), especially its usage and feature descriptions, and the public JavaDoc in `MultilineTextMatcher.java`. The scenarios are refined using `MultilineTextMatcherIT.java`, `MultilineTextMatcherTest.java`, the implementation, and `doc/changes/changes_2.0.0.md`. The CRLF line-count behavior incorporates the migration decision to treat CRLF as one line ending while displaying differing line-ending variants. The source snapshot is commit `846e49f5d8e30f8e001456ea505fd55c1e854cea` of `itsallcode/hamcrest-multiline-text-matcher`.
 
 ## Notation
 
@@ -19,17 +19,7 @@ OpenFastTrace items express features (`feat`), requirements (`req`), and accepta
 
 ## Terms and Abbreviations
 
-###### Expected Text
-
-The reference text supplied by the test author.
-
-###### Actual Text
-
-The text checked against the expected text.
-
-###### Display Line
-
-A diagnostic segment ending at a CRLF, standalone CR, or standalone LF line ending, or at the end of the input. CRLF is one line ending. CR, LF, and TAB appear as visible symbols in the segment. A terminating separator does not add a trailing empty segment; an empty input produces one empty segment.
+See ["Terminology"](
 
 ## User Roles
 

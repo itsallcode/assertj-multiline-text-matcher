@@ -32,11 +32,11 @@ Covers:
 
 Needs: impl, utest
 
-### Segment CRLF as One Ending
+### Treat CRLF as One Line Ending
 `dsn~segment-crlf~1`
 
-The diagnostic segmentation consumes CR followed immediately by LF as one ending and retains both characters in the same display line.
-The final unterminated segment is retained, and a terminal separator adds no extra segment.
+The diagnostic renderer splits the text into lines, treating CR followed immediately by LF as one ending and retaining both characters in the same display line.
+It retains the final unterminated line; a terminal separator adds no extra line.
 
 Covers:
 - `scn~count-crlf~1`
@@ -46,7 +46,7 @@ Needs: impl, utest
 ### Render Line-Ending Variants
 `dsn~render-line-ending-variants~1`
 
-The diagnostic renderer substitutes control pictures after segmentation and compares corresponding rendered lines for markers, preserving the distinction between the LF, CR, and CRLF representations in this scenario.
+The diagnostic renderer substitutes control pictures while splitting the text into lines and compares corresponding rendered lines for markers, preserving the distinction between the LF, CR, and CRLF representations in this scenario.
 
 Covers:
 - `scn~show-line-ending-differences~1`
@@ -66,7 +66,7 @@ Needs: impl, itest
 ### Render Expected Lines
 `dsn~render-expected~1`
 
-The expected-text renderer segments the expected string, emits its segment count, and appends the rendered segments in their original order with the ordinary indentation.
+The expected-text renderer splits the expected string into lines, emits the line count, and appends the rendered lines in their original order with the ordinary indentation.
 
 Covers:
 - `scn~describe-expected~1`
@@ -78,7 +78,7 @@ Needs: impl, utest
 
 Status: draft
 
-The mismatch renderer iterates actual segments only, compares each with the expected segment at the same index, and reports the actual segment count.
+The mismatch renderer iterates actual lines only, compares each with the expected line at the same index, and reports the actual line count.
 
 Covers:
 - `scn~describe-shorter-actual~1`
@@ -88,7 +88,7 @@ Needs: impl, utest
 ### Render a Longer Actual Text
 `dsn~render-longer-actual~1`
 
-The mismatch renderer emits actual segments in their original order and includes segments beyond the expected segment count in the actual count.
+The mismatch renderer emits actual lines in their original order and includes lines beyond the expected line count in the actual count.
 
 Covers:
 - `scn~describe-longer-actual~1`
@@ -98,10 +98,10 @@ Needs: impl, utest
 ### Select Line Prefixes
 `dsn~select-line-prefixes~1`
 
-For each rendered actual segment, the renderer selects:
+For each rendered actual line, the renderer selects:
 
-* `+>>` and a space if there is no corresponding expected segment,
-* four spaces if the rendered segments are equal, and
+* `+>>` and a space if there is no corresponding expected line,
+* four spaces if the rendered lines are equal, and
 * `>>>` and a space otherwise.
 
 Covers:
@@ -112,7 +112,7 @@ Needs: impl, utest
 ### Render Control Pictures
 `dsn~render-controls~1`
 
-After segmentation the renderer substitutes `␍`, `␊`, and `␉` for CR, LF, and TAB in each segment used by both descriptions.
+While splitting the text into lines, the renderer substitutes `␍`, `␊`, and `␉` for CR, LF, and TAB in each line used by both descriptions.
 
 Covers:
 - `scn~display-control-characters~1`
@@ -140,10 +140,10 @@ Covers:
 
 Needs: impl, utest
 
-### Segment Empty Input
+### Render Empty Input as One Line
 `dsn~segment-empty-input~1`
 
-The segmenter represents an empty string as one empty display line, so the actual diagnostic reports a count of one.
+The renderer represents an empty string as one empty display line, so the actual diagnostic reports a count of one.
 
 Covers:
 - `scn~empty-text~1`

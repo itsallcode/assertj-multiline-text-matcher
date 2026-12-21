@@ -7,7 +7,7 @@
 
 Status: draft
 
-The library targets Java 17 or later. The approved `req~runtime-java~2` and the product owner's migration decision establish this constraint.
+The library targets Java 17 or later.
 
 Needs: dsn
 
@@ -16,7 +16,7 @@ Needs: dsn
 
 Status: draft
 
-The library integrates its multiline comparison with AssertJ assertions. The product owner requested an AssertJ migration.
+The library integrates its multiline comparison with AssertJ assertions.
 
 Needs: dsn
 
