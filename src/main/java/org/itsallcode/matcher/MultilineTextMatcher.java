@@ -1,6 +1,6 @@
 package org.itsallcode.matcher;
 
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
@@ -49,11 +49,6 @@ public class MultilineTextMatcher extends Condition<String>
         }
         describedAs(new TextDescription("%s", "multiline text matching:" + LINE_SEPARATOR + expected
                 + "actual:" + LINE_SEPARATOR + actual));
-        return matchesSafely(text);
-    }
-
-    boolean matchesSafely(final String text)
-    {
         return this.originalText.equals(text);
     }
 
@@ -118,30 +113,15 @@ public class MultilineTextMatcher extends Condition<String>
 
     private static List<String> splitPreservingNewLines(final String text)
     {
-        final List<String> lines = new ArrayList<>();
-        int start = 0;
-        for (int i = 0; i < text.length(); i++)
-        {
-            final char character = text.charAt(i);
-            if (character == '\r' || character == '\n')
-            {
-                if (character == '\r' && i + 1 < text.length() && text.charAt(i + 1) == '\n')
-                {
-                    i++;
-                }
-                lines.add(renderControlCharacters(text.substring(start, i + 1)));
-                start = i + 1;
-            }
-        }
-        if (start < text.length() || text.isEmpty())
-        {
-            lines.add(renderControlCharacters(text.substring(start)));
-        }
-        return lines;
+        return Arrays.stream(text.split("(?<=\\n)|(?<=\\r)(?!\\n)"))
+                .map(MultilineTextMatcher::renderControlCharacters)
+                .toList();
     }
 
     private static String renderControlCharacters(final String line)
     {
-        return line.replace('\n', '\u240A').replace('\r', '\u240D').replace('\t', '\u2409');
+        return line.replace('\n', '␊')
+                .replace('\r', '␍')
+                .replace('\t', '␉');
     }
 }

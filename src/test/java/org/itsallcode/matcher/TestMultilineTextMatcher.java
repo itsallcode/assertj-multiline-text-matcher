@@ -10,15 +10,15 @@ class TestMultilineTextMatcher
     private static final String STANDARD_TWO_LINE_TEXT = "Line 1\nLine 2";
 
     @Test
-    void testMatchesSafely()
+    void testMatches()
     {
-        assertThat(new MultilineTextMatcher(STANDARD_TWO_LINE_TEXT).matchesSafely(STANDARD_TWO_LINE_TEXT), equalTo(true));
+        assertThat(new MultilineTextMatcher(STANDARD_TWO_LINE_TEXT).matches(STANDARD_TWO_LINE_TEXT), equalTo(true));
     }
 
     @Test
-    void testDoesNotMatchSafely()
+    void testDoesNotMatch()
     {
-        assertThat(new MultilineTextMatcher(STANDARD_TWO_LINE_TEXT).matchesSafely("blah"), equalTo(false));
+        assertThat(new MultilineTextMatcher(STANDARD_TWO_LINE_TEXT).matches("blah"), equalTo(false));
     }
 
     @Test
@@ -87,7 +87,7 @@ class TestMultilineTextMatcher
         final StringBuilder description = new StringBuilder();
         final MultilineTextMatcher matcher = new MultilineTextMatcher("a\tb");
         matcher.describeMismatchSafely("a␉b", description);
-        assertThat(matcher.matchesSafely("a␉b"), equalTo(false));
+        assertThat(matcher.matches("a␉b"), equalTo(false));
         assertThat(description.toString(), equalTo("(1 lines)" + LINE_SEPARATOR + "    a␉b" + LINE_SEPARATOR));
     }
 
