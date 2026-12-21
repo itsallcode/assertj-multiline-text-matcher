@@ -45,14 +45,14 @@ public class MultilineTextMatcher extends Condition<String>
             actual.append("null");
         } else
         {
-            describeMismatchSafely(text, actual);
+            describeMismatch(text, actual);
         }
         describedAs(new TextDescription("%s", "multiline text matching:" + LINE_SEPARATOR + expected
                 + "actual:" + LINE_SEPARATOR + actual));
         return this.originalText.equals(text);
     }
 
-    void describeMismatchSafely(final String text, final StringBuilder mismatchDescription)
+    void describeMismatch(final String text, final StringBuilder mismatchDescription)
     {
         final List<String> originalLines = splitPreservingNewLines(this.originalText);
         final List<String> lines = splitPreservingNewLines(text);
