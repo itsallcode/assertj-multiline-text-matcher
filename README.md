@@ -7,7 +7,7 @@ It requires Java 17 or later.
 
 ```java
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.itsallcode.matcher.MultilineTextMatcher.equalToLines;
+import static org.itsallcode.assertj.multiline.MultilineTextMatcher.equalToLines;
 
 assertThat("foo" + System.lineSeparator() + "bar").is(equalToLines("foo", "bar"));
 ```

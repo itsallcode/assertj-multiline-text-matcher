@@ -1,4 +1,4 @@
-package org.itsallcode.matcher;
+package org.itsallcode.assertj.multiline;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import org.junit.jupiter.api.Test;
