@@ -2,16 +2,13 @@
 
 The runtime items below describe the AssertJ condition and its diagnostic renderer.
 
-### Isolate Concurrent Assertion Descriptions
-`dsn~concurrent-assertion-descriptions~1`
+### Reject Cross-Thread Matcher Use
+`dsn~concurrent-assertion-descriptions~2`
 
-The matcher stores the most recent condition description separately for each calling thread in a synchronized map with weak thread keys and returns it when AssertJ reads it after matching.
-The map belongs to the matcher and can be collected with it; weak keys allow terminated threads to be collected.
-A thread without a comparison uses the inherited initial description.
-Sequential comparisons on the same thread replace that thread's previous description.
+The matcher records its creating thread and checks the calling thread before matching and before reading or changing the condition description. Calls from another thread throw an `IllegalStateException` before accessing or changing the description. The superclass constructor may initialize the description before the creating-thread field is initialized.
 
 Covers:
-- `scn~concurrent-assertion-diagnostics~1`
+- `scn~concurrent-assertion-diagnostics~2`
 
 Needs: impl, itest
 

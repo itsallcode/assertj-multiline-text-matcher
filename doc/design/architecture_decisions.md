@@ -28,25 +28,22 @@ Needs: impl, utest
 
 ### How do we Handle Concurrent use of the Same Matcher?
 
-#### Keep Descriptions in the Matcher
-`dsn~matcher-owned-concurrent-descriptions~1`
+#### Confine Each Matcher to Its Creating Thread
+`dsn~matcher-owned-concurrent-descriptions~2`
 
-Store each calling thread's latest description in a synchronized, [matcher-owned map with weak thread keys](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/WeakHashMap.html).
-This keeps the description available for AssertJ after matching while allowing the matcher and unused threads to be collected.
-
-A description can remain while both its matcher and thread are reachable; stale map entries are removed during subsequent map operations.
+Reject calls from threads other than the creating thread with a clear exception. Each concurrent assertion creates its own matcher on its own thread.
 
 Rationale:
 
-AssertJ reads the description after `matches()` returns, so the matcher cannot reliably identify when a description is no longer needed.
+AssertJ reads the condition description after `matches()` returns. Thread confinement protects the whole assertion lifecycle without maintaining per-thread descriptions. AssertJ's base `Condition` uses a mutable, unsynchronized description.
 
 Covers:
-- `scn~concurrent-assertion-diagnostics~1`
+- `scn~concurrent-assertion-diagnostics~2`
 
 Needs: impl, itest
 
 #### Alternatives considered
 
-* A `ThreadLocal` without removal can retain diagnostic text on long-lived threads after the matcher is discarded. Removing it when `matches()` returns would discard it before AssertJ reads it.
+* A synchronized map with weak thread keys supports shared matchers but adds state and synchronization for a use case that does not require sharing.
+* A `ThreadLocal` without removal can retain diagnostic text on long-lived threads after the matcher is discarded; removing it when `matches()` returns discards it before AssertJ reads it.
 * A single shared description, even with synchronized updates, can be overwritten before another assertion reads it.
-* Rejecting concurrent use would avoid mixed diagnostics but would not support sharing a matcher across concurrent assertions.

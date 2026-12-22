@@ -113,10 +113,10 @@ Covers:
 
 Needs: scn
 
-### Share a Matcher Across Concurrent Assertions
-`req~concurrent-assertions~1`
+### Restrict a Matcher to Its Creating Thread
+`req~concurrent-assertions~2`
 
-A test author can share a matcher across concurrent assertions, and each failed assertion reports the diagnostics for its own comparison.
+A matcher can be used only from the thread that created it. Use from another thread fails with a clear exception.
 
 Covers:
 - `feat~explain-differences~1`
@@ -195,15 +195,15 @@ Needs: scn
 
 ## Acceptance Scenarios
 
-### Report Concurrent Comparison Diagnostics
-`scn~concurrent-assertion-diagnostics~1`
+### Reject Use from Another Thread
+`scn~concurrent-assertion-diagnostics~2`
 
-**Given** two concurrent assertions share a matcher with the same expected text and compare different actual texts
-**When** both comparisons fail and their assertion failures are reported
-**Then** each failure includes its own actual text and the expected text, without the other comparison's actual text.
+**Given** a matcher created on one thread
+**When** an assertion on another thread uses that matcher
+**Then** it fails with an exception explaining that the matcher must be used on its creating thread.
 
 Covers:
-- `req~concurrent-assertions~1`
+- `req~concurrent-assertions~2`
 
 Needs: dsn
 

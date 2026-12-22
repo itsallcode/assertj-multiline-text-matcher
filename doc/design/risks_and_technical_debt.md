@@ -6,4 +6,4 @@ Literal control-picture characters may be indistinguishable from rendered contro
 
 ## Runtime Considerations
 
-The matcher's per-thread description remains available for subsequent reads on the same thread and is replaced by the next comparison on that thread. It can remain in the matcher's weak-key map while both matcher and thread remain reachable.
+Matchers are confined to their creating thread, including when their use is sequential. Construct each matcher on the thread that uses it.

@@ -1,11 +1,8 @@
 package org.itsallcode.assertj.multiline;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
-import java.util.WeakHashMap;
 
 
 import org.assertj.core.api.Condition;
@@ -14,14 +11,15 @@ import org.assertj.core.description.TextDescription;
 
 /**
  * This class implements a matcher for multi-line text that helps to find the differences more quickly.
+ * Each instance must be used on the thread that created it.
  */
 public class MultilineTextMatcher extends Condition<String>
 {
     private static final String LINE_SEPARATOR = System.lineSeparator();
     private final String originalText;
-    // [impl->dsn~concurrent-assertion-descriptions~1]
-    // [impl->dsn~matcher-owned-concurrent-descriptions~1]
-    private final Map<Thread, Description> threadDescriptions = Collections.synchronizedMap(new WeakHashMap<>());
+    // [impl->dsn~concurrent-assertion-descriptions~2]
+    // [impl->dsn~matcher-owned-concurrent-descriptions~2]
+    private final Thread creatingThread = Thread.currentThread();
 
     /**
      * Create a new instance.
@@ -44,6 +42,7 @@ public class MultilineTextMatcher extends Condition<String>
     @Override
     public boolean matches(final String text)
     {
+        checkCreatingThread();
         final StringBuilder expected = new StringBuilder();
         describeTo(expected);
         final StringBuilder actual = new StringBuilder();
@@ -63,19 +62,27 @@ public class MultilineTextMatcher extends Condition<String>
     public Condition<String> describedAs(final Description description)
     {
         // Condition's constructor calls this method before our fields are initialized.
-        if (this.threadDescriptions == null)
+        if (this.creatingThread != null)
         {
-            return super.describedAs(description);
+            checkCreatingThread();
         }
-        this.threadDescriptions.put(Thread.currentThread(), Description.emptyIfNull(description));
-        return this;
+        return super.describedAs(description);
     }
 
     @Override
     public Description description()
     {
-        final Description description = this.threadDescriptions.get(Thread.currentThread());
-        return description == null ? super.description() : description;
+        checkCreatingThread();
+        return super.description();
+    }
+
+    private void checkCreatingThread()
+    {
+        if (Thread.currentThread() != this.creatingThread)
+        {
+            throw new IllegalStateException("MultilineTextMatcher must be used on its creating thread; "
+                    + "create a separate matcher on each thread");
+        }
     }
 
     void describeMismatch(final String text, final StringBuilder mismatchDescription)

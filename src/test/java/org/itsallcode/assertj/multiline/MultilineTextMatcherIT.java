@@ -1,12 +1,12 @@
 package org.itsallcode.assertj.multiline;
 
-import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
 import org.assertj.core.api.AbstractStringAssert;
+import org.assertj.core.description.TextDescription;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -72,50 +72,48 @@ class MultilineTextMatcherIT
                 .hasMessageContaining("actual %s");
     }
 
-    // [itest->dsn~concurrent-assertion-descriptions~1]
-    // [itest->dsn~matcher-owned-concurrent-descriptions~1]
+    // [itest->dsn~concurrent-assertion-descriptions~2]
+    // [itest->dsn~matcher-owned-concurrent-descriptions~2]
     @Test
-    void concurrentAssertionsUseTheirOwnDescriptions() throws Exception
+    void rejectsAssertionsAndDescriptionAccessFromAnotherThread() throws Exception
     {
-        final MultilineTextMatcher matcher = getCountDownLatchMatcher();
-        final ExecutorService executor = Executors.newFixedThreadPool(2);
+        final MultilineTextMatcher matcher = new MultilineTextMatcher("expected");
+        final ExecutorService executor = Executors.newSingleThreadExecutor();
         try
         {
-            final Future<String> first = executor.submit(() -> failureMessage(matcher, "first actual"));
-            final Future<String> second = executor.submit(() -> failureMessage(matcher, "second actual"));
-            assertThat(first.get(10, TimeUnit.SECONDS)).contains("expected", "first actual")
-                    .doesNotContain("second actual");
-            assertThat(second.get(10, TimeUnit.SECONDS)).contains("expected", "second actual")
-                    .doesNotContain("first actual");
+            final Future<?> result = executor.submit(() -> {
+                assertThatThrownBy(() -> assertThat("actual").is(matcher))
+                        .isInstanceOf(IllegalStateException.class)
+                        .hasMessageContaining("creating thread");
+                assertThatThrownBy(matcher::description)
+                        .isInstanceOf(IllegalStateException.class)
+                        .hasMessageContaining("creating thread");
+                assertThatThrownBy(() -> matcher.describedAs(new TextDescription("other")))
+                        .isInstanceOf(IllegalStateException.class)
+                        .hasMessageContaining("creating thread");
+            });
+            result.get(10, TimeUnit.SECONDS);
+            assertThat(failureMessage(matcher, "own actual")).contains("expected", "own actual");
         } finally
         {
             executor.shutdownNow();
         }
     }
 
-    private static MultilineTextMatcher getCountDownLatchMatcher() {
-        final CountDownLatch comparisonsFinished = new CountDownLatch(2);
-        return new MultilineTextMatcher("expected")
+    @Test
+    void separateMatchersCanBeUsedOnSeparateThreads() throws Exception
+    {
+        final ExecutorService executor = Executors.newFixedThreadPool(2);
+        try
         {
-            @Override
-            public boolean matches(final String text)
-            {
-                final boolean result = super.matches(text);
-                comparisonsFinished.countDown();
-                try
-                {
-                    if (!comparisonsFinished.await(5, TimeUnit.SECONDS))
-                    {
-                        throw new AssertionError("Concurrent comparison did not finish");
-                    }
-                } catch (final InterruptedException exception)
-                {
-                    Thread.currentThread().interrupt();
-                    throw new AssertionError(exception);
-                }
-                return result;
-            }
-        };
+            final Future<String> first = executor.submit(() -> failureMessage(new MultilineTextMatcher("expected"), "first actual"));
+            final Future<String> second = executor.submit(() -> failureMessage(new MultilineTextMatcher("expected"), "second actual"));
+            assertThat(first.get(10, TimeUnit.SECONDS)).contains("expected", "first actual").doesNotContain("second actual");
+            assertThat(second.get(10, TimeUnit.SECONDS)).contains("expected", "second actual").doesNotContain("first actual");
+        } finally
+        {
+            executor.shutdownNow();
+        }
     }
 
     private static String failureMessage(final MultilineTextMatcher matcher, final String actual)
