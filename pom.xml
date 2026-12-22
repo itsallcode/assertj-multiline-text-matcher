@@ -2,13 +2,13 @@
     xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>org.itsallcode</groupId>
-    <artifactId>hamcrest-mutliline-text-matcher</artifactId>
-    <version>2.0.4</version>
-    <name>Hamcrest multi-line text matcher</name>
-    <description>This project provides a Hamcrest matcher that gives you better diagnostics for multi-line text in case of mismatches.</description>
+    <artifactId>assertj-multiline-text-matcher</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <name>AssertJ multi-line text matcher</name>
+    <description>This project provides an AssertJ matcher that gives you better diagnostics for multi-line text in case of mismatches.</description>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <java.version>11</java.version>
+        <java.version>17</java.version>
         <sonar.host.url>https://sonarcloud.io</sonar.host.url>
         <sonar.organization>itsallcode</sonar.organization>
         <reproducible.build.timestamp>${git.commit.time}</reproducible.build.timestamp>
@@ -17,13 +17,19 @@
     </properties>
     <dependencies>
         <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <version>3.27.7</version>
+        </dependency>
+        <dependency>
             <groupId>org.hamcrest</groupId>
             <artifactId>hamcrest</artifactId>
             <version>3.0</version>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-api</artifactId>
+            <artifactId>junit-jupiter</artifactId>
             <version>5.14.4</version>
             <scope>test</scope>
         </dependency>
@@ -122,41 +128,6 @@
                         <arg>-Werror</arg>
                     </compilerArgs>
                 </configuration>
-            </plugin>
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>license-maven-plugin</artifactId>
-                <version>2.7.1</version>
-                <configuration>
-                    <verbose>false</verbose>
-                    <detail>true</detail>
-                    <licenseName>mit</licenseName>
-                    <organizationName>itsallcode.org</organizationName>
-                    <inceptionYear>2016</inceptionYear>
-                    <failOnMissingHeader>true</failOnMissingHeader>
-                    <failIfWarning>true</failIfWarning>
-                    <failOnNotUptodateHeader>true</failOnNotUptodateHeader>
-                    <addJavaLicenseAfterPackage>true</addJavaLicenseAfterPackage>
-                    <encoding>UTF-8</encoding>
-                    <dryRun>false</dryRun>
-                </configuration>
-                <executions>
-                    <execution>
-                        <id>check-file-header</id>
-                        <goals>
-                            <goal>check-file-header</goal>
-                        </goals>
-                        <phase>validate</phase>
-                    </execution>
-                    <execution>
-                        <id>add-third-party-licenses</id>
-                        <goals>
-                            <goal>add-third-party</goal>
-                            <goal>third-party-report</goal>
-                            <goal>download-licenses</goal>
-                        </goals>
-                    </execution>
-                </executions>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -302,18 +273,18 @@
             </plugin>
         </plugins>
     </build>
-    <url>https://github.com/itsallcode/hamcrest-mutliline-text-matcher</url>
+    <url>https://github.com/itsallcode/assertj-multiline-text-matcher</url>
     <organization>
         <name>itsallcode.org</name>
         <url>https://blog.itsallcode.org</url>
     </organization>
     <scm>
-        <connection>scm:git:https://github.com/itsallcode/hamcrest-mutliline-text-matcher.git</connection>
-        <developerConnection>scm:git:https://github.com/itsallcode/hamcrest-mutliline-text-matcher.git</developerConnection>
-        <url>https://github.com/itsallcode/hamcrest-mutliline-text-matcher</url>
+        <connection>scm:git:https://github.com/itsallcode/assertj-multiline-text-matcher.git</connection>
+        <developerConnection>scm:git:https://github.com/itsallcode/assertj-multiline-text-matcher.git</developerConnection>
+        <url>https://github.com/itsallcode/assertj-multiline-text-matcher</url>
     </scm>
     <issueManagement>
-        <url>https://github.com/itsallcode/hamcrest-mutliline-text-matcher/issues</url>
+        <url>https://github.com/itsallcode/assertj-multiline-text-matcher/issues</url>
         <system>Github issues</system>
     </issueManagement>
     <licenses>
