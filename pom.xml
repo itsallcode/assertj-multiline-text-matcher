@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>org.itsallcode</groupId>
     <artifactId>assertj-multiline-text-matcher</artifactId>
-    <version>0.1.0</version>
+    <version>1.0.0</version>
     <name>AssertJ multi-line text matcher</name>
     <description>This project provides an AssertJ matcher that gives you better diagnostics for multi-line text in case of mismatches.</description>
     <properties>
@@ -160,7 +160,7 @@
                 </executions>
                 <configuration>
                     <charset>UTF-8</charset>
-                    <doclint></doclint>
+                    <doclint/>
                     <serialwarn>true</serialwarn>
                     <failOnError>true</failOnError>
                     <failOnWarnings>true</failOnWarnings>
