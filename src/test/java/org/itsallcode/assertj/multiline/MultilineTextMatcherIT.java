@@ -30,13 +30,13 @@ class MultilineTextMatcherIT
     @Test
     void testDoesNotMatchDifferentLineCount()
     {
-        assertThat("foo").isNot(MultilineTextMatcher.equalToLines("foo", "bar"));
+        assertText("foo").isNot(MultilineTextMatcher.equalToLines("foo", "bar"));
     }
 
     @Test
     void failureShowsExpectedAndActualDiagnostics()
     {
-        final AbstractStringAssert<?> abstractStringAssert = assertThat("first\r\nchanged");
+        final AbstractStringAssert<?> abstractStringAssert = assertText("first\r\nchanged");
         final MultilineTextMatcher matcher = new MultilineTextMatcher("first\nexpected");
         assertThatThrownBy(() -> abstractStringAssert.is(matcher))
                 .isInstanceOf(AssertionError.class)
@@ -58,13 +58,13 @@ class MultilineTextMatcherIT
     @Test
     void differentLineEndingsDoNotMatch()
     {
-        assertThat("a\r\nb").isNot(new MultilineTextMatcher("a\nb"));
+        assertText("a\r\nb").isNot(new MultilineTextMatcher("a\nb"));
     }
 
     @Test
     void failurePreservesPercentCharacters()
     {
-        final AbstractStringAssert<?> abstractStringAssert = assertThat("actual %s");
+        final AbstractStringAssert<?> abstractStringAssert = assertText("actual %s");
         final MultilineTextMatcher matcher = new MultilineTextMatcher("expected %s");
         assertThatThrownBy(() -> abstractStringAssert.is(matcher))
                 .isInstanceOf(AssertionError.class)
@@ -82,13 +82,15 @@ class MultilineTextMatcherIT
         try
         {
             final Future<?> result = executor.submit(() -> {
-                assertThatThrownBy(() -> assertThat("actual").is(matcher))
+                final AbstractStringAssert<?> assertion = assertText("actual");
+                final TextDescription description = new TextDescription("other");
+                assertThatThrownBy(() -> assertion.is(matcher))
                         .isInstanceOf(IllegalStateException.class)
                         .hasMessageContaining("creating thread");
                 assertThatThrownBy(matcher::description)
                         .isInstanceOf(IllegalStateException.class)
                         .hasMessageContaining("creating thread");
-                assertThatThrownBy(() -> matcher.describedAs(new TextDescription("other")))
+                assertThatThrownBy(() -> matcher.describedAs(description))
                         .isInstanceOf(IllegalStateException.class)
                         .hasMessageContaining("creating thread");
             });
@@ -126,6 +128,11 @@ class MultilineTextMatcherIT
             return failure.getMessage();
         }
         throw new AssertionError("Expected the assertion to fail");
+    }
+
+    private static AbstractStringAssert<?> assertText(final String actual)
+    {
+        return assertThat(actual);
     }
 
     @Test
