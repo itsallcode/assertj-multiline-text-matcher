@@ -17,7 +17,7 @@ To provide the expected text with explicit line endings, use `new MultilineTextM
 Comparison includes line endings; failure diagnostics show line counts, mark different and extra lines, and render CR, LF, and tab as visible symbols. CRLF counts as one line ending.
 
 The matcher is an AssertJ `Condition<String>`.
-Its description reflects the most recent comparison, so create a separate condition for each concurrent assertion.
+It can be shared across concurrent assertions. Its description reflects the most recent comparison on the calling thread.
 
 ## Information for Developers
 

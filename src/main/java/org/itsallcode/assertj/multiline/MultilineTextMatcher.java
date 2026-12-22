@@ -1,11 +1,15 @@
 package org.itsallcode.assertj.multiline;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
+import java.util.WeakHashMap;
 
 
 import org.assertj.core.api.Condition;
+import org.assertj.core.description.Description;
 import org.assertj.core.description.TextDescription;
 
 /**
@@ -15,6 +19,9 @@ public class MultilineTextMatcher extends Condition<String>
 {
     private static final String LINE_SEPARATOR = System.lineSeparator();
     private final String originalText;
+    // [impl->dsn~concurrent-assertion-descriptions~1]
+    // [impl->dsn~matcher-owned-concurrent-descriptions~1]
+    private final Map<Thread, Description> threadDescriptions = Collections.synchronizedMap(new WeakHashMap<>());
 
     /**
      * Create a new instance.
@@ -50,6 +57,25 @@ public class MultilineTextMatcher extends Condition<String>
         describedAs(new TextDescription("%s", "multiline text matching:" + LINE_SEPARATOR + expected
                 + "actual:" + LINE_SEPARATOR + actual));
         return this.originalText.equals(text);
+    }
+
+    @Override
+    public Condition<String> describedAs(final Description description)
+    {
+        // Condition's constructor calls this method before our fields are initialized.
+        if (this.threadDescriptions == null)
+        {
+            return super.describedAs(description);
+        }
+        this.threadDescriptions.put(Thread.currentThread(), Description.emptyIfNull(description));
+        return this;
+    }
+
+    @Override
+    public Description description()
+    {
+        final Description description = this.threadDescriptions.get(Thread.currentThread());
+        return description == null ? super.description() : description;
     }
 
     void describeMismatch(final String text, final StringBuilder mismatchDescription)

@@ -6,4 +6,4 @@ Literal control-picture characters may be indistinguishable from rendered contro
 
 ## Runtime Considerations
 
-The AssertJ condition updates its description during matching. Sharing one condition across concurrent assertions can mix their descriptions; construct a separate condition for each concurrent assertion.
+The matcher's per-thread description remains available for subsequent reads on the same thread and is replaced by the next comparison on that thread. It can remain in the matcher's weak-key map while both matcher and thread remain reachable.

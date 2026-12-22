@@ -2,6 +2,19 @@
 
 The runtime items below describe the AssertJ condition and its diagnostic renderer.
 
+### Isolate Concurrent Assertion Descriptions
+`dsn~concurrent-assertion-descriptions~1`
+
+The matcher stores the most recent condition description separately for each calling thread in a synchronized map with weak thread keys and returns it when AssertJ reads it after matching.
+The map belongs to the matcher and can be collected with it; weak keys allow terminated threads to be collected.
+A thread without a comparison uses the inherited initial description.
+Sequential comparisons on the same thread replace that thread's previous description.
+
+Covers:
+- `scn~concurrent-assertion-diagnostics~1`
+
+Needs: impl, itest
+
 ### Compare Identical Strings
 `dsn~compare-identical~1`
 

@@ -113,6 +113,16 @@ Covers:
 
 Needs: scn
 
+### Share a Matcher Across Concurrent Assertions
+`req~concurrent-assertions~1`
+
+A test author can share a matcher across concurrent assertions, and each failed assertion reports the diagnostics for its own comparison.
+
+Covers:
+- `feat~explain-differences~1`
+
+Needs: scn
+
 ### Indent Matching Lines
 `req~indent-matching-lines~1`
 
@@ -184,6 +194,18 @@ Covers:
 Needs: scn
 
 ## Acceptance Scenarios
+
+### Report Concurrent Comparison Diagnostics
+`scn~concurrent-assertion-diagnostics~1`
+
+**Given** two concurrent assertions share a matcher with the same expected text and compare different actual texts
+**When** both comparisons fail and their assertion failures are reported
+**Then** each failure includes its own actual text and the expected text, without the other comparison's actual text.
+
+Covers:
+- `req~concurrent-assertions~1`
+
+Needs: dsn
 
 ### Match Identical Text
 `scn~equal-text~1`

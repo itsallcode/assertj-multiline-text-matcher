@@ -7,7 +7,7 @@ Exact string equality determines success; display conversion does not change the
 ## Error Handling and State
 
 The host assertion framework reports failures using the produced descriptions. The current matcher stores the expected text in an instance and derives diagnostic data from the supplied strings.
-A null expected string is rejected by the constructor; a null actual value does not match. The condition description is updated on each match, so callers use separate instances for concurrent assertions.
+A null expected string is rejected by the constructor; a null actual value does not match. Condition descriptions are maintained per calling thread so concurrent assertions can share a matcher.
 
 ## Security and Observability
 
