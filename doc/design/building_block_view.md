@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | `MultilineTextMatcher` | Stores the expected string, creates matchers from lines, performs exact comparison, and describes expected and actual text. | `src/main/java/org/itsallcode/matcher/MultilineTextMatcher.java` |
 | AssertJ `Condition<String>` | Invokes the matcher and reports its description when an assertion fails. | Matcher superclass and `matches` override. |
-| Unit and integration tests | Exercise direct descriptions with Hamcrest assertions and integration through AssertJ. | `MultilineTextMatcherTest.java` and `MultilineTextMatcherIT.java` |
+| Unit and integration tests | Exercise direct descriptions and condition integration with AssertJ assertions. | `MultilineTextMatcherTest.java` and `MultilineTextMatcherIT.java` |
 | Maven build | Declares dependencies, Java target, test plugins, packaging, and release configuration. | `pom.xml` |
 
 ## Assertion Integration

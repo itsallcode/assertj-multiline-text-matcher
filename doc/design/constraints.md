@@ -20,4 +20,4 @@ The library integrates its multiline comparison with AssertJ assertions.
 
 Needs: dsn
 
-The build uses Java 17 and AssertJ Core. Hamcrest remains a test-only dependency for existing unit assertions.
+The build uses Java 17 and AssertJ Core for the matcher and test assertions.

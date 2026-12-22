@@ -6,4 +6,4 @@ This keeps comparison exact while making invisible characters visible.
 
 The segmenter treats CRLF as one ending while preserving both characters for rendering.
 The condition places the expected and actual diagnostics in its AssertJ description.
-Java 17 is the minimum runtime; Hamcrest is retained only for existing unit test assertions.
+Java 17 is the minimum runtime; tests use AssertJ assertions.

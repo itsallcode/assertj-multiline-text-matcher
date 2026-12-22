@@ -36,7 +36,6 @@ The AssertJ Multiline Text Matcher requires Java 17 or later and AssertJ Core.
 | Dependency                                                                          | Purpose                                                | License                          |
 |-------------------------------------------------------------------------------------|--------------------------------------------------------|----------------------------------|
 | [Apache Maven](https://maven.apache.org/)                                           | Build tool                                             | Apache License 2.0               |
-| [Java Hamcrest](http://hamcrest.org/JavaHamcrest/)                                  | Existing unit test assertions                          | BSD License                      |
 | [JUnit](https://junit.org/junit5)                                                   | Unit testing framework                                 | Eclipse Public License 1.0       |
 
 ### Maven Plug-ins

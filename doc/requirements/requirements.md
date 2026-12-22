@@ -2,7 +2,8 @@
 
 ## Introduction
 
-The multiline text matcher helps a test author compare text and understand differences when an assertion fails. This draft uses the existing Hamcrest library as a baseline for a future AssertJ migration, with the agreed correction that CRLF counts as one line ending. It does not prescribe an AssertJ API.
+The multiline text matcher helps a test author compare text and understand differences when an assertion fails.
+The matcher integrates with AssertJ.
 
 ## Goals
 
