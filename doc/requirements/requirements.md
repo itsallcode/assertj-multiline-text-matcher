@@ -113,6 +113,16 @@ Covers:
 
 Needs: scn
 
+### Restrict a Matcher to Its Creating Thread
+`req~concurrent-assertions~2`
+
+A matcher can be used only from the thread that created it. Use from another thread fails with a clear exception.
+
+Covers:
+- `feat~explain-differences~1`
+
+Needs: scn
+
 ### Indent Matching Lines
 `req~indent-matching-lines~1`
 
@@ -184,6 +194,18 @@ Covers:
 Needs: scn
 
 ## Acceptance Scenarios
+
+### Reject Use from Another Thread
+`scn~concurrent-assertion-diagnostics~2`
+
+**Given** a matcher created on one thread
+**When** an assertion on another thread uses that matcher
+**Then** it fails with an exception explaining that the matcher must be used on its creating thread.
+
+Covers:
+- `req~concurrent-assertions~2`
+
+Needs: dsn
 
 ### Match Identical Text
 `scn~equal-text~1`

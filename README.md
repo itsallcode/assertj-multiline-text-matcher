@@ -16,8 +16,11 @@ assertThat("foo" + System.lineSeparator() + "bar").is(equalToLines("foo", "bar")
 To provide the expected text with explicit line endings, use `new MultilineTextMatcher(expectedText)`.
 Comparison includes line endings; failure diagnostics show line counts, mark different and extra lines, and render CR, LF, and tab as visible symbols. CRLF counts as one line ending.
 
-The matcher is an AssertJ `Condition<String>`.
-Its description reflects the most recent comparison, so create a separate condition for each concurrent assertion.
+### Thread usage
+
+The matcher is an AssertJ `Condition<String>` and must be created and used on the same thread.
+Matching or reading or changing its description from another thread throws an `IllegalStateException`, even when use is sequential.
+For concurrent assertions, create a separate matcher inside each assertion thread.
 
 ## Information for Developers
 

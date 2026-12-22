@@ -2,6 +2,16 @@
 
 The runtime items below describe the AssertJ condition and its diagnostic renderer.
 
+### Reject Cross-Thread Matcher Use
+`dsn~concurrent-assertion-descriptions~2`
+
+The matcher records its creating thread and checks the calling thread before matching and before reading or changing the condition description. Calls from another thread throw an `IllegalStateException` before accessing or changing the description. The superclass constructor may initialize the description before the creating-thread field is initialized.
+
+Covers:
+- `scn~concurrent-assertion-diagnostics~2`
+
+Needs: impl, itest
+
 ### Compare Identical Strings
 `dsn~compare-identical~1`
 

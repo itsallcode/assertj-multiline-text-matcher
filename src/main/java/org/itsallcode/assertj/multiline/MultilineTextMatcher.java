@@ -6,15 +6,20 @@ import java.util.Objects;
 
 
 import org.assertj.core.api.Condition;
+import org.assertj.core.description.Description;
 import org.assertj.core.description.TextDescription;
 
 /**
  * This class implements a matcher for multi-line text that helps to find the differences more quickly.
+ * Each instance must be used on the thread that created it.
  */
 public class MultilineTextMatcher extends Condition<String>
 {
     private static final String LINE_SEPARATOR = System.lineSeparator();
     private final String originalText;
+    // [impl->dsn~concurrent-assertion-descriptions~2]
+    // [impl->dsn~matcher-owned-concurrent-descriptions~2]
+    private final Thread creatingThread = Thread.currentThread();
 
     /**
      * Create a new instance.
@@ -37,6 +42,7 @@ public class MultilineTextMatcher extends Condition<String>
     @Override
     public boolean matches(final String text)
     {
+        checkCreatingThread();
         final StringBuilder expected = new StringBuilder();
         describeTo(expected);
         final StringBuilder actual = new StringBuilder();
@@ -50,6 +56,33 @@ public class MultilineTextMatcher extends Condition<String>
         describedAs(new TextDescription("%s", "multiline text matching:" + LINE_SEPARATOR + expected
                 + "actual:" + LINE_SEPARATOR + actual));
         return this.originalText.equals(text);
+    }
+
+    @Override
+    public Condition<String> describedAs(final Description description)
+    {
+        // Condition's constructor calls this method before our fields are initialized.
+        if (this.creatingThread != null)
+        {
+            checkCreatingThread();
+        }
+        return super.describedAs(description);
+    }
+
+    @Override
+    public Description description()
+    {
+        checkCreatingThread();
+        return super.description();
+    }
+
+    private void checkCreatingThread()
+    {
+        if (Thread.currentThread() != this.creatingThread)
+        {
+            throw new IllegalStateException("MultilineTextMatcher must be used on its creating thread; "
+                    + "create a separate matcher on each thread");
+        }
     }
 
     void describeMismatch(final String text, final StringBuilder mismatchDescription)
