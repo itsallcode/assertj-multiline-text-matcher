@@ -26,7 +26,7 @@ class MultilineTextMatcherTest
         final StringBuilder description = new StringBuilder();
         final MultilineTextMatcher matcher = new MultilineTextMatcher(STANDARD_TWO_LINE_TEXT);
         matcher.describeMismatch("different", description);
-        assertThat(description.toString()).isEqualTo("(1 lines)" + LINE_SEPARATOR + ">>> different" + LINE_SEPARATOR);
+        assertThat(description).hasToString("(1 lines)" + LINE_SEPARATOR + ">>> different" + LINE_SEPARATOR);
     }
 
     @Test
@@ -35,7 +35,7 @@ class MultilineTextMatcherTest
         final StringBuilder description = new StringBuilder();
         final MultilineTextMatcher matcher = new MultilineTextMatcher(STANDARD_TWO_LINE_TEXT);
         matcher.describeMismatch(STANDARD_TWO_LINE_TEXT + "\nLine 3", description);
-        assertThat(description.toString()).isEqualTo("(3 lines)" + LINE_SEPARATOR + "    Line 1␊" + LINE_SEPARATOR
+        assertThat(description).hasToString("(3 lines)" + LINE_SEPARATOR + "    Line 1␊" + LINE_SEPARATOR
                 + ">>> Line 2␊" + LINE_SEPARATOR + "+>> Line 3" + LINE_SEPARATOR);
     }
 
@@ -45,8 +45,8 @@ class MultilineTextMatcherTest
         final StringBuilder description = new StringBuilder();
         final MultilineTextMatcher matcher = new MultilineTextMatcher(STANDARD_TWO_LINE_TEXT);
         matcher.describeTo(description);
-        assertThat(description.toString())
-                .isEqualTo("(2 lines)" + LINE_SEPARATOR + "    Line 1␊" + LINE_SEPARATOR + "    Line 2" + LINE_SEPARATOR);
+        assertThat(description)
+                .hasToString("(2 lines)" + LINE_SEPARATOR + "    Line 1␊" + LINE_SEPARATOR + "    Line 2" + LINE_SEPARATOR);
     }
 
     @Test
@@ -55,7 +55,7 @@ class MultilineTextMatcherTest
         final StringBuilder description = new StringBuilder();
         final MultilineTextMatcher matcher = new MultilineTextMatcher("a\r\nb");
         matcher.describeMismatch("a\r\nc", description);
-        assertThat(description.toString()).isEqualTo("(2 lines)" + LINE_SEPARATOR + "    a␍␊" + LINE_SEPARATOR
+        assertThat(description).hasToString("(2 lines)" + LINE_SEPARATOR + "    a␍␊" + LINE_SEPARATOR
                 + ">>> c" + LINE_SEPARATOR);
     }
 
@@ -65,7 +65,7 @@ class MultilineTextMatcherTest
         final StringBuilder description = new StringBuilder();
         final MultilineTextMatcher matcher = new MultilineTextMatcher("a\nb\rc");
         matcher.describeMismatch("a\r\nb\nc", description);
-        assertThat(description.toString()).isEqualTo("(3 lines)" + LINE_SEPARATOR + ">>> a␍␊" + LINE_SEPARATOR
+        assertThat(description).hasToString("(3 lines)" + LINE_SEPARATOR + ">>> a␍␊" + LINE_SEPARATOR
                 + ">>> b␊" + LINE_SEPARATOR + "    c" + LINE_SEPARATOR);
     }
 
@@ -76,8 +76,8 @@ class MultilineTextMatcherTest
         final StringBuilder terminated = new StringBuilder();
         new MultilineTextMatcher("").describeTo(empty);
         new MultilineTextMatcher("a\r\n").describeTo(terminated);
-        assertThat(empty.toString()).isEqualTo("(1 lines)" + LINE_SEPARATOR + "    " + LINE_SEPARATOR);
-        assertThat(terminated.toString()).isEqualTo("(1 lines)" + LINE_SEPARATOR + "    a␍␊" + LINE_SEPARATOR);
+        assertThat(empty).hasToString("(1 lines)" + LINE_SEPARATOR + "    " + LINE_SEPARATOR);
+        assertThat(terminated).hasToString("(1 lines)" + LINE_SEPARATOR + "    a␍␊" + LINE_SEPARATOR);
     }
 
     @Test
@@ -87,7 +87,7 @@ class MultilineTextMatcherTest
         final MultilineTextMatcher matcher = new MultilineTextMatcher("a\tb");
         matcher.describeMismatch("a␉b", description);
         assertThat(matcher.matches("a␉b")).isFalse();
-        assertThat(description.toString()).isEqualTo("(1 lines)" + LINE_SEPARATOR + "    a␉b" + LINE_SEPARATOR);
+        assertThat(description).hasToString("(1 lines)" + LINE_SEPARATOR + "    a␉b" + LINE_SEPARATOR);
     }
 
 }
