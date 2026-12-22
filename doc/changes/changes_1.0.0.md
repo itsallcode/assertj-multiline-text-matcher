@@ -1,4 +1,6 @@
-# assertj-multiline-text-matcher 1.0.0
+# assertj-multiline-text-matcher 1.0.0, released 2026-12-22 
+
+Codename: Port from Hamcrest Multiline Matcher
 
 ## Summary
 
