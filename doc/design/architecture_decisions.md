@@ -31,11 +31,16 @@ Needs: impl, utest
 #### Confine Each Matcher to Its Creating Thread
 `dsn~matcher-owned-concurrent-descriptions~2`
 
-Reject calls from threads other than the creating thread with a clear exception. Each concurrent assertion creates its own matcher on its own thread.
+Record the creating thread and reject matching or reading or changing the condition description from another thread with an `IllegalStateException`. Each concurrent assertion creates its own matcher on its own thread.
+
+Consequences:
+
+A matcher cannot be handed to another thread, even for sequential use. Creating a matcher inside each assertion thread avoids this restriction. Each matcher keeps a reference to its creating thread for the matcher's lifetime.
 
 Rationale:
 
-AssertJ reads the condition description after `matches()` returns. Thread confinement protects the whole assertion lifecycle without maintaining per-thread descriptions. AssertJ's base `Condition` uses a mutable, unsynchronized description.
+AssertJ reads the condition description after `matches()` returns. Thread confinement protects the whole assertion lifecycle without maintaining per-thread descriptions. In AssertJ 3.27.7, the base `Condition` uses a mutable, unsynchronized description, and the built-in `Join` condition recalculates its description when read.
+
 
 Covers:
 - `scn~concurrent-assertion-diagnostics~2`
