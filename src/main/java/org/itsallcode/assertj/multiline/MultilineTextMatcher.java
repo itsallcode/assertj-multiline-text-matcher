@@ -1,4 +1,4 @@
-package org.itsallcode.matcher;
+package org.itsallcode.assertj.multiline;
 
 import java.util.Arrays;
 import java.util.List;
