@@ -24,9 +24,6 @@ A visible Unicode symbol used in diagnostics to represent a control character, s
 
 A diagnostic segment ending at a CRLF, standalone CR, or standalone LF line ending, or at the end of the input. CRLF is one line ending. CR, LF, and TAB appear as visible symbols in the segment. A terminating separator does not add a trailing empty segment; an empty input produces one empty segment.
 
-The [requirements glossary](requirements/requirements.md) defines expected text, actual text, and display line.
-
-
 ## E
 
 ###### Expected Text

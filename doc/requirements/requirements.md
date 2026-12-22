@@ -9,9 +9,6 @@ The multiline text matcher helps a test author compare text and understand diffe
 - Compare expected and actual multiline text exactly.
 - Make differing lines, line counts, and invisible characters easier to inspect.
 
-## Evidence Base
-
-The primary intent comes from [README.md](../../README.md), especially its usage and feature descriptions, and the public JavaDoc in `MultilineTextMatcher.java`. The scenarios are refined using `MultilineTextMatcherIT.java`, `MultilineTextMatcherTest.java`, the implementation, and `doc/changes/changes_2.0.0.md`. The CRLF line-count behavior incorporates the migration decision to treat CRLF as one line ending while displaying differing line-ending variants. The source snapshot is commit `846e49f5d8e30f8e001456ea505fd55c1e854cea` of `itsallcode/hamcrest-multiline-text-matcher`.
 
 ## Notation
 
